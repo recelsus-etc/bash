@@ -36,6 +36,7 @@ export CONAN_HOME="$XDG_DATA_HOME/conan"
 export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 
 completion_files=(
+    /opt/homebrew/etc/bash_completion.d/git-prompt.sh
     /usr/share/git/completion/git-prompt.sh
     /usr/share/git-core/contrib/completion/git-prompt.sh
     "$XDG_CONFIG_HOME/bash/scripts/ai/completion.bash"
