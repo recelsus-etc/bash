@@ -55,11 +55,24 @@ done
 
 unset path_dirs path_prefix dir
 
+if [[ -z ${BASH_COMPLETION:-} && -z ${BASH_COMPLETION_VERSINFO:-} ]]; then
+    for file in \
+        /opt/homebrew/etc/bash_completion \
+        /usr/local/etc/bash_completion \
+        /usr/share/bash-completion/bash_completion \
+        /etc/bash_completion; do
+        if [[ -f "$file" ]]; then
+            source "$file"
+            break
+        fi
+    done
+fi
+
 for file in "${completion_files[@]}"; do
     [[ -f "$file" ]] && source "$file"
 done
 
-for file in "$XDG_DATA_HOME"/bash_completion/*; do
+for file in "$XDG_DATA_HOME"/bash-completion/completions/*; do
     [[ -f "$file" ]] && source "$file"
 done
 
